@@ -22,6 +22,23 @@ int main()
     //     std::cout << "partial sum is : " << s << '\n';
     // }
     // std::cout << "final sum is : " << s << '\n';
-        
+
+    const double TAX = 0.2;
+    double total = 0.0;
+    double price = 0.0;
+    int num;
+
+    while (1)
+    {
+        std::cout << "unit: ";
+        std::cin >> units;
+
+        std::cout << "price: ";
+        std::cin >> price;
+
+        double cost = num * price * (1 + TAX);
+        std::cout << "please pay " << cost << '\n';
+    }
+    
     return 0;
 }
