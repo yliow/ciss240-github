@@ -31,10 +31,27 @@ int main()
     while (1)
     {
         std::cout << "unit: ";
-        std::cin >> units;
-
-        std::cout << "price: ";
-        std::cin >> price;
+        std::cin >> num;
+        if (num == 0)
+        {
+            break;
+        }
+        if (num < 0)
+        {
+            std::cout << "units cannot be negative\n";
+            continue;
+        }
+        
+        while (1)
+        {
+            std::cout << "price: ";
+            std::cin >> price;
+            if (price > 0)
+            {
+                break;
+            }
+            std::cout << "unit price cannot be negative\n";
+        }
 
         double cost = num * price * (1 + TAX);
         std::cout << "please pay " << cost << '\n';
