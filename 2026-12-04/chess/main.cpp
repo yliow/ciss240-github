@@ -9,13 +9,15 @@ void init(char board[8][8])
             board[r][c] = ' ';
         }
     }
-    board[0][3] = 'q';
+    char pieces[9] = "rnbqkbnr";
+    for (int c = 0; c < 8; ++c)
+    {
+        board[0][c] = pieces[c];
+        board[7][c] = 'A' + (pieces[c] - 'a');
+    }   
     for (int c = 0; c < 8; ++c)
     {
         board[1][c] = 'p';
-    }
-    for (int c = 0; c < 8; ++c)
-    {
         board[6][c] = 'P';
     }
 }
