@@ -41,7 +41,7 @@ void print(char board[8][8])
         {
             std::cout << "+-";
         }
-        std::cout << "+\n"9;
+        std::cout << "+\n";
     }
 }
 
