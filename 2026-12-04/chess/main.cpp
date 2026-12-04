@@ -1,8 +1,7 @@
 #include <iostream>
 
-int main()
+void init(char board[8][8])
 {
-    char board[8][8];
     for (int r = 0; r < 8; ++r)
     {
         for (int c = 0; c < 8; ++c)
@@ -19,8 +18,10 @@ int main()
     {
         board[6][c] = 'P';
     }
+}
 
-    // print
+void print(char board[8][8])
+{
     for (int c = 0; c < 8; ++c)
     {
         std::cout << "+-";
@@ -38,8 +39,14 @@ int main()
         {
             std::cout << "+-";
         }
-        std::cout << "+\n";
+        std::cout << "+\n"9;
     }
-    
+}
+
+int main()
+{
+    char board[8][8];
+    init(board);
+    print(board);
     return 0;
 }
