@@ -1,8 +1,31 @@
 #include <iostream>
 
+// function prototypes
+bool enemy_piece(char turn, char piece);
+bool white_pawn_move_ok(char board[8][8], char r0, char c0, char r1, char c1);
+
+
 bool white_pawn_move_ok(char board[8][8], char r0, char c0, char r1, char c1)
 {
-    return true; // todo
+    if (r1 == r0 - 1 && c1 == c0 - 1 && enemy_piece('W', board[r1][c1]))
+    {
+        return true;
+    } 
+    if (r1 == r0 - 1 && c1 == c0 + 1 && enemy_piece('W', board[r1][c1]))
+    {
+        return true;
+    }     
+    if (r1 == r0 - 1 && c1 == c0 && board[r1][c1] == ' ')
+    {
+        return true;
+    }     
+    if (r0 == 6 && r1 == 4 && c1 == c0 &&
+        board[5][c0] == ' ' && board[4][c0] == ' ')
+    {
+        return true;
+    }     
+
+    return false;
 }
 
 void init(char board[8][8])
@@ -118,8 +141,19 @@ void get_move(char board[8][8], char turn,
         switch (piece)
         {
             case 'P':
-                bool flag = white_pawn_move_ok(board, r0, c0, r1, c1);
+            {
+                if (white_pawn_move_ok(board, r0, c0, r1, c1))
+                {
+                    return;
+                }
+                else
+                {
+                    std::cout << "wrong white pawn move!!!\n";
+                    continue;
+                }
+            }
         }
+        return; // FIXIT
     }
 }
 
