@@ -46,23 +46,54 @@ void draw(char surface[10][10])
 
 int main()
 {
-    int alien_r = 0;
+    int alien_r = 1;
     int alien_c = 0;
+    int alien_dc = +1;
+    bool alien_isalive = true;
     int spaceship_r = 9;
     int spaceship_c = 5;
-
+    int laser_r = 0;
+    int laser_c = 0;
+    bool laser_isalive = false;
+    int explosion_r = 0;
+    int explosion_c = 0;
+    bool explosion_isalive = false;
+    
     char surface[10][10]; // screen
     
     while(1) // game loop
     {
+        // draw
         clear(surface);
         surface[alien_r][alien_c] = 'v';
         surface[spaceship_r][spaceship_c] = 'A';
+        if (laser_isalive)
+        {
+            surface[laser_r][laser_c] = '|';
+        }
         draw(surface);
 
+        // get input
         std::cout << "input (l-left, r-right, f-fire, n-no input): ";
         char input;
         std::cin >> input;
+
+        // move objects
+        alien_c += alien_dc;
+        if (alien_c > 9)
+        {
+            alien_c = 9;
+            alien_dc = -1;
+        }
+        else if (alien_c < 0)
+        {
+            alien_c = 0;
+            alien_dc = +1;
+        }
+        if (laser_isalive)
+        {
+            laser_r -= 1;
+        }
         switch (input)
         {
             case 'l':
@@ -80,9 +111,21 @@ int main()
                 }
                 break;
             case 'f':
+            {
+                laser_isalive = true;
+                laser_r = spaceship_r - 1;
+                laser_c = spaceship_c;
                 break;
+            }
             case 'n':
                 break;
+        }
+        
+        // collisions
+        if (laser_r == alien_r && laser_c == alien_c)
+        {
+            explosion_isalive = true;
+            laser_isalive = false;
         }
     }
     return 0;
