@@ -50,7 +50,7 @@ int main()
     int alien_c = 0;
     int alien_dc = +1;
     bool alien_isalive = true;
-    int spaceship_r = 9;
+    int spaceship_r = 3;
     int spaceship_c = 5;
     int laser_r = 0;
     int laser_c = 0;
@@ -58,6 +58,8 @@ int main()
     int explosion_r = 0;
     int explosion_c = 0;
     bool explosion_isalive = false;
+
+    int score = 0;
     
     char surface[10][10]; // screen
     
@@ -65,12 +67,20 @@ int main()
     {
         // draw
         clear(surface);
-        surface[alien_r][alien_c] = 'v';
+        if (alien_isalive)
+        {
+            surface[alien_r][alien_c] = 'v';
+        }
         surface[spaceship_r][spaceship_c] = 'A';
         if (laser_isalive)
         {
             surface[laser_r][laser_c] = '|';
         }
+        if (explosion_isalive)
+        {
+            surface[explosion_r][explosion_c] = 'X';
+        }
+        // put score into surface: convert int to char 1 -> '1'
         draw(surface);
 
         // get input
@@ -93,6 +103,10 @@ int main()
         if (laser_isalive)
         {
             laser_r -= 1;
+            if (laser_r < 0)
+            {
+                laser_isalive = false;
+            }
         }
         switch (input)
         {
@@ -112,9 +126,12 @@ int main()
                 break;
             case 'f':
             {
-                laser_isalive = true;
-                laser_r = spaceship_r - 1;
-                laser_c = spaceship_c;
+                if (!laser_isalive)
+                {
+                    laser_isalive = true;
+                    laser_r = spaceship_r - 1;
+                    laser_c = spaceship_c;
+                }
                 break;
             }
             case 'n':
@@ -125,7 +142,11 @@ int main()
         if (laser_r == alien_r && laser_c == alien_c)
         {
             explosion_isalive = true;
+            explosion_r = laser_r;
+            explosion_c = laser_c;
             laser_isalive = false;
+            alien_isalive = false;
+            ++score;
         }
     }
     return 0;
