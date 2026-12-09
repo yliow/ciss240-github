@@ -1,5 +1,10 @@
 #include <iostream>
 
+void clear(char surface[10][10]);
+void draw_line();
+void draw(char surface[10][10]);
+
+
 void clear(char surface[10][10])
 {
     for (int r = 0; r < 10; ++r)
@@ -12,7 +17,7 @@ void clear(char surface[10][10])
 }
 
 
-void draw(char surface[10][10])
+void draw_line()
 {
     std::cout << '+';
     for (int c = 0; c < 10; ++c)
@@ -20,6 +25,12 @@ void draw(char surface[10][10])
         std::cout << '-';
     }
     std::cout << '+' << '\n';
+}
+
+
+void draw(char surface[10][10])
+{
+    draw_line();
     for (int r = 0; r < 10; ++r)
     {
         std::cout << '|';
@@ -29,12 +40,7 @@ void draw(char surface[10][10])
         }
         std::cout << '|' << '\n';
     }
-    std::cout << '+';
-    for (int c = 0; c < 10; ++c)
-    {
-        std::cout << '-';
-    }
-    std::cout << '+' << '\n';
+    draw_line();
 }
 
 
@@ -61,9 +67,17 @@ int main()
         {
             case 'l':
                 --spaceship_c;
+                if (spaceship_c < 0)
+                {
+                    spaceship_c = 0;
+                }
                 break;
             case 'r':
                 ++spaceship_c;
+                if (spaceship_c > 9)
+                {
+                    spaceship_c = 9;
+                }
                 break;
             case 'f':
                 break;
